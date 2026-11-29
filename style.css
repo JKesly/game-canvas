@@ -1,0 +1,23 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #070709;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+canvas {
+  border: 2px solid #222;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+  cursor: crosshair;
+  max-width: 100vw;
+  max-height: 100vh;
+}
