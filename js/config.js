@@ -1,6 +1,6 @@
 const GAME_CONFIG = {
   // Tempo e duração da partida
-  secondsPerHour: 12,          // 12s reais = 1h no jogo (72s para chegar às 06:00 AM)
+  secondsPerHour: 20,          // 20s reais = 1h no jogo (120s para chegar às 06:00 AM)
   totalHoursToWin: 6,
 
   // Comportamento da câmera
@@ -8,7 +8,7 @@ const GAME_CONFIG = {
   sideButtonWidth: 180,         // Largura da área clicável nas bordas laterais
 
   // Comportamento do monstro
-  monsterAttackTime: 11,      // Segundos até o jumpscare se não for encontrado
+  monsterAttackTime: 12,      // Segundos até o jumpscare se não for encontrado
   monsterExposureToFlee: 0.9,  // Segundos de luz direta para espantá-lo
   spawnCooldownMin: 2.5,
   spawnCooldownRange: 2.5,
