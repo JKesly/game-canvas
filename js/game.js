@@ -56,7 +56,7 @@ canvas.addEventListener('mousedown', () => {
     const saved = JSON.parse(localStorage.getItem('almimir_spots') || '[[],[],[]]');
     saved[game.currentWallIndex].push(spotObj);
     localStorage.setItem('almimir_spots', JSON.stringify(saved));
-    console.log(`Parede ${game.currentWallIndex} ->`, JSON.stringify(spotObj));
+    console.log(JSON.stringify(spotObj));
     return;
   }
 

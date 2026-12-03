@@ -7,7 +7,7 @@ class FlashlightSystem {
 
     this.isOn = false;
     this.charge = 100;           // 0 a 100%
-    this.drainRate = 28;         // Dura ~3.5 segundos seguidos ligada
+    this.drainRate = 16;         // Dura ~6.25 segundos seguidos ligada
     this.rechargeRate = 22;      // Recarrega quando desligada
     this.isOverheated = false;   // Trava de cooldown se zerar
     this.cooldownTimer = 0;

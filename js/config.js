@@ -8,7 +8,7 @@ const GAME_CONFIG = {
   sideButtonWidth: 180,         // Largura da área clicável nas bordas laterais
 
   // Comportamento do monstro
-  monsterAttackTime: 9.5,      // Segundos até o jumpscare se não for encontrado
+  monsterAttackTime: 11,      // Segundos até o jumpscare se não for encontrado
   monsterExposureToFlee: 0.9,  // Segundos de luz direta para espantá-lo
   spawnCooldownMin: 2.5,
   spawnCooldownRange: 2.5,
@@ -20,67 +20,61 @@ const GAME_CONFIG = {
       bg: 'left_bg',
       fg: 'left_fg',
       spots: [
-        { x: 673, y: 363, scale: 0.35, angle: 0 },
-        { x: 722, y: 417, scale: 0.55, angle: -0.55 },
-        { x: 391, y: 456, scale: 0.6, angle: 0.05 },
-        { x: 450, y: 677, scale: 0.65, angle: 0.5 },
-        { x: 1040, y: 660, scale: 0.65, angle: 0.05 },
-        { x: 1253, y: 421, scale: 0.65, angle: 0.45 },
-        { x: 1621, y: 553, scale: 0.75, angle: 0 },
-        { x: 103, y: 1031, scale: 1.25, angle: 0 },
-        { x: 582, y: 1110, scale: 1.35, angle: 0 },
-        { x: 1257, y: 750, scale: 0.75, angle: 0.55 },
-        { x: 1408, y: 729, scale: 0.75, angle: -0.6 },
-        { x: 1506, y: 577, scale: 0.75, angle: -0.1 },
-        { x: 722, y: 614, scale: 0.55, angle: -0.45 },
-        { x: 775, y: 241, scale: 0.55, angle: -0.45 }
+        {"x":1519,"y":581,"scale":0.55,"angle":0},
+        {"x":1609,"y":599,"scale":0.65,"angle":0},
+        {"x":1494,"y":427,"scale":0.75,"angle":0},
+        {"x":1242,"y":501,"scale":0.65,"angle":0.3},
+        {"x":1191,"y":592,"scale":0.65,"angle":0.8},
+        {"x":412,"y":467,"scale":0.65,"angle":0},
+        {"x":405,"y":602,"scale":0.65,"angle":0.4},
+        {"x":655,"y":440,"scale":0.65,"angle":0},
+        {"x":674,"y":436,"scale":0.45,"angle":0},
+        {"x":732,"y":434,"scale":0.45,"angle":-0.2},
+        {"x":783,"y":299,"scale":0.45,"angle":-0.2},
+        {"x":678,"y":405,"scale":0.45,"angle":0.05},
+        {"x":659,"y":399,"scale":0.25,"angle":0.05},
+        {"x":670,"y":367,"scale":0.35,"angle":0.05},
+        {"x":721,"y":365,"scale":0.35,"angle":0.05},
+        {"x":685,"y":1073,"scale":1.3,"angle":0.05},
+        {"x":1321,"y":1035,"scale":1.4,"angle":0.05}
       ]
     },
     {
       bg: 'center_bg',
       fg: 'center_fg',
       spots: [
-        { x: 1475, y: 614, scale: 0.75, angle: -0.7 },
-        { x: 306, y: 538, scale: 0.75, angle: 0 },
-        { x: 682, y: 727, scale: 0.75, angle: 0.55 },
-        { x: 938, y: 438, scale: 0.55, angle: 0 },
-        { x: 938, y: 438, scale: 0.25, angle: 0 },
-        { x: 1334, y: 706, scale: 0.75, angle: 0.5 },
-        { x: 1334, y: 173, scale: 0.75, angle: 0.6 },
-        { x: 1177, y: 151, scale: 0.75, angle: -0.3 },
-        { x: 1556, y: 374, scale: 0.75, angle: 0 },
-        { x: 1623, y: 525, scale: 0.75, angle: 0 },
-        { x: 957, y: 911, scale: 1.2, angle: 0 },
-        { x: 1613, y: 1130, scale: 1.45, angle: 0.25 }
+        {"x":939,"y":438,"scale":0.75,"angle":0},
+        {"x":939,"y":438,"scale":0.4,"angle":0},
+        {"x":930,"y":447,"scale":0.25,"angle":0},
+        {"x":1276,"y":497,"scale":0.7,"angle":0.4},
+        {"x":1172,"y":299,"scale":0.7,"angle":-0.1},
+        {"x":1571,"y":463,"scale":0.7,"angle":-0.05},
+        {"x":1694,"y":498,"scale":0.7,"angle":0},
+        {"x":318,"y":661,"scale":0.7,"angle":0},
+        {"x":268,"y":476,"scale":0.7,"angle":0},
+        {"x":930,"y":1050,"scale":1.3,"angle":0}
       ]
     },
     {
       bg: 'right_bg',
       fg: 'right_fg',
       spots: [
-        { x: 404, y: 195, scale: 0.75, angle: 0 },
-        { x: 370, y: 450, scale: 0.75, angle: -0.2 },
-        { x: 287, y: 855, scale: 0.75, angle: 0.5 },
-        { x: 291, y: 224, scale: 0.85, angle: 0.5 },
-        { x: 73, y: 89, scale: 0.85, angle: -0.2 },
-        { x: 920, y: 500, scale: 0.55, angle: 0 },
-        { x: 1001, y: 501, scale: 0.55, angle: 0 },
-        { x: 1040, y: 472, scale: 0.35, angle: -0.5 },
-        { x: 1266, y: 700, scale: 0.75, angle: 0.45 },
-        { x: 1268, y: 220, scale: 0.75, angle: 0.45 },
-        { x: 799, y: 258, scale: 0.75, angle: 0.45 },
-        { x: 589, y: 601, scale: 0.75, angle: -0.7 },
-        { x: 726, y: 58, scale: 0.75, angle: 0 },
-        { x: 1111, y: 55, scale: 0.75, angle: 0 },
-        { x: 1370, y: 657, scale: 0.75, angle: -0.45 },
-        { x: 1383, y: 193, scale: 0.75, angle: -0.45 },
-        { x: 1731, y: 412, scale: 0.75, angle: -0.55 },
-        { x: 1731, y: 846, scale: 0.85, angle: -0.55 },
-        { x: 1647, y: 799, scale: 0.85, angle: 0.85 },
-        { x: 1664, y: 98, scale: 0.85, angle: 0.85 },
-        { x: 1455, y: 1098, scale: 1.3, angle: -0.15 },
-        { x: 1084, y: 1103, scale: 1.4, angle: -0.15 },
-        { x: 621, y: 1266, scale: 1.4, angle: -0.65 }
+        {"x":984,"y":377,"scale":0.3,"angle":0},
+        {"x":977,"y":404,"scale":0.3,"angle":0},
+        {"x":1050,"y":423,"scale":0.45,"angle":-0.3},
+        {"x":1091,"y":418,"scale":0.75,"angle":-0.3},
+        {"x":467,"y":427,"scale":0.8,"angle":-0.05},
+        {"x":435,"y":311,"scale":0.8,"angle":-0.05},
+        {"x":52,"y":255,"scale":0.8,"angle":-0.05},
+        {"x":170,"y":250,"scale":0.8,"angle":-0.05},
+        {"x":237,"y":315,"scale":0.8,"angle":0.35},
+        {"x":113,"y":838,"scale":0.8,"angle":1.05},
+        {"x":574,"y":411,"scale":0.8,"angle":0.05},
+        {"x":1249,"y":392,"scale":0.8,"angle":0.05},
+        {"x":1360,"y":386,"scale":0.8,"angle":0.05},
+        {"x":1697,"y":398,"scale":0.8,"angle":0.05},
+        {"x":1673,"y":627,"scale":0.65,"angle":0.15},
+        {"x":1297,"y":1065,"scale":1.15,"angle":0.15}
       ]
     }
   ]
