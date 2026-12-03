@@ -17,15 +17,14 @@ Jogo de terror 2D *point-and-click* desenvolvido em **HTML5 `<canvas>`** e **Jav
 
 ### Tela Inicial (Menu)
 ![Tela Inicial - ALMIMIR](screenshots/menu.png)
-*(Substitua pelo print da tela inicial com o título e o efeito de lanterna)*
 
 ### Gameplay — Explorando o Quarto e Espantando a Criatura
 ![Gameplay - Lanterna e Espreita](screenshots/gameplay.png)
-*(Substitua pelo print do jogador iluminando um dos pontos de espreita do monstro)*
+
 
 ### Tela de Pause e Fim de Jogo
 ![Tela de Pause](screenshots/pause.png)
-*(Substitua pelo print da interface de pause ou tela de vitória/jumpscare)*
+
 
 ---
 
