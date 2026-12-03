@@ -2,7 +2,12 @@ const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
 const game = {
-  state: 'LOADING', // LOADING | MENU | PLAYING | JUMPSCARE | GAMEOVER | WIN
+  state: 'LOADING', // LOADING | MENU | PLAYING | PAUSED | JUMPSCARE | GAMEOVER | WIN
+
+  debugSpotMode: false, // Mude para true apenas se precisar recalibrar pontos do monstro
+  debugScale: 0.75,
+  debugAngle: 0,
+
   currentWallIndex: 1,
   previousWallIndex: 1,
 
@@ -29,11 +34,37 @@ canvas.addEventListener('mousemove', (e) => {
 });
 
 canvas.addEventListener('mousedown', () => {
+  if (game.state === 'PAUSED') {
+    togglePause();
+    return;
+  }
+
   if (game.state === 'MENU' || game.state === 'GAMEOVER' || game.state === 'WIN') {
     startNewGame();
     return;
   }
+
   if (game.state !== 'PLAYING') return;
+
+  if (game.debugSpotMode) {
+    const spotObj = {
+      x: Math.round(game.mouseX),
+      y: Math.round(game.mouseY),
+      scale: game.debugScale,
+      angle: game.debugAngle
+    };
+    const saved = JSON.parse(localStorage.getItem('almimir_spots') || '[[],[],[]]');
+    saved[game.currentWallIndex].push(spotObj);
+    localStorage.setItem('almimir_spots', JSON.stringify(saved));
+    console.log(`Parede ${game.currentWallIndex} ->`, JSON.stringify(spotObj));
+    return;
+  }
+
+  // Clique na área superior esquerda pausa o jogo
+  if (game.mouseX < 360 && game.mouseY < 100) {
+    togglePause();
+    return;
+  }
 
   if (game.mouseX < GAME_CONFIG.sideButtonWidth && game.currentWallIndex > 0) {
     turnCamera(-1);
@@ -45,11 +76,34 @@ canvas.addEventListener('mousedown', () => {
 });
 
 window.addEventListener('keydown', (e) => {
+  // Tecla P ou Esc alterna o pause durante a partida
+  if ((e.code === 'Escape' || e.code === 'KeyP') && (game.state === 'PLAYING' || game.state === 'PAUSED')) {
+    togglePause();
+    return;
+  }
+
+  // Estando pausado, M volta para a tela inicial
+  if (game.state === 'PAUSED') {
+    if (e.code === 'KeyM') {
+      SoundManager.stopAll();
+      game.state = 'MENU';
+    }
+    return;
+  }
+
   if (game.state === 'MENU' || game.state === 'GAMEOVER' || game.state === 'WIN') {
     if (e.code === 'Space' || e.code === 'Enter') startNewGame();
     return;
   }
+
   if (game.state !== 'PLAYING') return;
+
+  if (game.debugSpotMode) {
+    if (e.code === 'ArrowUp') game.debugScale = +(game.debugScale + 0.05).toFixed(2);
+    if (e.code === 'ArrowDown') game.debugScale = Math.max(0.1, +(game.debugScale - 0.05).toFixed(2));
+    if (e.code === 'KeyQ') game.debugAngle = +(game.debugAngle - 0.05).toFixed(2);
+    if (e.code === 'KeyE') game.debugAngle = +(game.debugAngle + 0.05).toFixed(2);
+  }
 
   if ((e.code === 'KeyA' || e.code === 'ArrowLeft') && game.currentWallIndex > 0) {
     turnCamera(-1);
@@ -57,12 +111,28 @@ window.addEventListener('keydown', (e) => {
   if ((e.code === 'KeyD' || e.code === 'ArrowRight') && game.currentWallIndex < GAME_CONFIG.walls.length - 1) {
     turnCamera(1);
   }
-  if (e.code === 'KeyF' || e.code === 'Space') {
+  if (!game.debugSpotMode && (e.code === 'KeyF' || e.code === 'Space')) {
     game.flashlight.toggle();
   }
 });
 
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && game.state === 'PLAYING') {
+    togglePause();
+  }
+});
+
 // --- CONTROLE DE ESTADO E CÂMERA ---
+function togglePause() {
+  if (game.state === 'PLAYING') {
+    game.state = 'PAUSED';
+    SoundManager.pauseAll();
+  } else if (game.state === 'PAUSED') {
+    game.state = 'PLAYING';
+    SoundManager.resumeAll();
+  }
+}
+
 function turnCamera(dir) {
   if (game.isTransitioning) return;
   game.previousWallIndex = game.currentWallIndex;
@@ -70,6 +140,7 @@ function turnCamera(dir) {
   game.transitionDirection = dir;
   game.transitionProgress = 0;
   game.isTransitioning = true;
+  SoundManager.play('turn');
 }
 
 function startNewGame() {
@@ -83,6 +154,9 @@ function startNewGame() {
   game.flashlight.isOn = false;
   game.flashlight.isOverheated = false;
   game.flashlight.cooldownTimer = 0;
+
+  SoundManager.stopAll();
+  SoundManager.play('ambient');
 }
 
 function update(dt) {
@@ -101,19 +175,22 @@ function update(dt) {
 
   if (game.state !== 'PLAYING') return;
 
-  game.elapsedTime += dt;
-  game.gameHour = Math.floor(game.elapsedTime / GAME_CONFIG.secondsPerHour);
-  if (game.gameHour >= GAME_CONFIG.totalHoursToWin) {
-    game.state = 'WIN';
-    return;
-  }
-
   if (game.isTransitioning) {
     game.transitionProgress += dt / GAME_CONFIG.cameraTurnDuration;
     if (game.transitionProgress >= 1) {
       game.transitionProgress = 1;
       game.isTransitioning = false;
     }
+  }
+
+  if (game.debugSpotMode) return;
+
+  game.elapsedTime += dt;
+  game.gameHour = Math.floor(game.elapsedTime / GAME_CONFIG.secondsPerHour);
+  if (game.gameHour >= GAME_CONFIG.totalHoursToWin) {
+    SoundManager.stop('ambient');
+    game.state = 'WIN';
+    return;
   }
 
   game.flashlight.update(dt);
@@ -135,7 +212,19 @@ function update(dt) {
 function drawRoomLayerStack(wallIndex) {
   const config = GAME_CONFIG.walls[wallIndex];
   ctx.drawImage(AssetManager.images[config.bg], 0, 0, canvas.width, canvas.height);
-  game.monster.drawPeek(ctx, wallIndex);
+
+  if (game.debugSpotMode) {
+    const monsterImg = AssetManager.images.monster_peek;
+    ctx.save();
+    ctx.translate(game.mouseX, game.mouseY);
+    ctx.rotate(game.debugAngle);
+    ctx.scale(game.debugScale, game.debugScale);
+    ctx.drawImage(monsterImg, -monsterImg.width / 2, -monsterImg.height / 2);
+    ctx.restore();
+  } else {
+    game.monster.drawPeek(ctx, wallIndex);
+  }
+
   ctx.drawImage(AssetManager.images[config.fg], 0, 0, canvas.width, canvas.height);
 }
 
@@ -164,6 +253,30 @@ function drawCameraView() {
   ctx.restore();
 }
 
+function drawDebugOverlay() {
+  ctx.save();
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
+  ctx.fillRect(28, 28, 1040, 140);
+
+  ctx.fillStyle = '#00ff88';
+  ctx.font = 'bold 26px Courier New';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.fillText(
+    `MODO CALIBRAÇÃO | X: ${Math.round(game.mouseX)} | Y: ${Math.round(game.mouseY)} | Scale: ${game.debugScale} | Angle: ${game.debugAngle}`,
+    48,
+    48
+  );
+  ctx.fillStyle = '#dddddd';
+  ctx.font = '24px Courier New';
+  ctx.fillText(
+    '[A/D] Parede | [Cima/Baixo] Tamanho | [Q/E] Inclinar | [Clique] Salvar Spot',
+    48,
+    98
+  );
+  ctx.restore();
+}
+
 function render() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -186,6 +299,12 @@ function render() {
   }
 
   drawCameraView();
+
+  if (game.debugSpotMode) {
+    drawDebugOverlay();
+    return;
+  }
+
   game.flashlight.render(ctx, game.mouseX, game.mouseY, game.elapsedTime);
   UIRenderer.drawHUD(
     ctx,
@@ -193,11 +312,12 @@ function render() {
     canvas.height,
     game.gameHour,
     game.flashlight,
-    game.currentWallIndex,
-    game.monster.isActive
+    game.currentWallIndex
   );
 
-  if (game.state === 'GAMEOVER') {
+  if (game.state === 'PAUSED') {
+    UIRenderer.drawPause(ctx, canvas.width, canvas.height);
+  } else if (game.state === 'GAMEOVER') {
     UIRenderer.drawEndScreen(ctx, canvas.width, canvas.height, 'VOCÊ FOI PEGO', 'Clique ou pressione Espaço para tentar novamente', '#ff3b3b');
   } else if (game.state === 'WIN') {
     UIRenderer.drawEndScreen(ctx, canvas.width, canvas.height, '06:00 AM — SOBREVIVEU', 'Você passou a noite. Clique para jogar de novo', '#7dff9b');
@@ -215,6 +335,7 @@ function gameLoop(timestamp) {
   requestAnimationFrame(gameLoop);
 }
 
+SoundManager.init();
 AssetManager.loadAll(() => {
   game.state = 'MENU';
   requestAnimationFrame(gameLoop);

@@ -2,7 +2,7 @@ const UIRenderer = {
   drawLoading(ctx, width, height) {
     ctx.save();
     ctx.fillStyle = '#ffffff';
-    ctx.font = '20px Courier New';
+    ctx.font = '40px Courier New';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(`Carregando... (${AssetManager.loaded}/${AssetManager.total})`, width / 2, height / 2);
@@ -18,8 +18,8 @@ const UIRenderer = {
     ctx.textBaseline = 'middle';
 
     // Título principal usando strokeText + fillText
-    ctx.font = 'bold 76px Courier New';
-    ctx.lineWidth = 4;
+    ctx.font = 'bold 152px Courier New';
+    ctx.lineWidth = 8;
     ctx.strokeStyle = '#ff3b3b';
     ctx.strokeText('AL.MIMIR', width / 2, height * 0.34);
 
@@ -27,43 +27,50 @@ const UIRenderer = {
     ctx.fillText('AL.MIMIR', width / 2, height * 0.34);
 
     // Subtítulo
-    ctx.font = 'italic 18px Courier New';
+    ctx.font = 'italic 36px Courier New';
     ctx.fillStyle = '#bbbbbb';
     ctx.fillText('tente sobreviver na cama até as 06:00 AM', width / 2, height * 0.46);
 
     // Botão pulsante
     const pulse = 0.65 + Math.sin(elapsedTime * 4) * 0.35;
-    ctx.font = 'bold 22px Courier New';
+    ctx.font = 'bold 44px Courier New';
     ctx.fillStyle = `rgba(242, 209, 107, ${pulse})`;
     ctx.fillText('[ CLIQUE OU PRESSIONE ESPAÇO PARA DORMIR ]', width / 2, height * 0.63);
 
     // Instruções na base
-    ctx.font = '14px Courier New';
+    ctx.font = '26px Courier New';
     ctx.fillStyle = '#888888';
     ctx.fillText('CONTROLES: [A / D] ou Setas: Olhar pros lados  |  [F / Clique]: Lanterna  |  [Mouse]: Mirar', width / 2, height * 0.86);
 
     ctx.restore();
   },
 
-  drawHUD(ctx, width, height, gameHour, flashlight, currentWallIndex, isMonsterActive) {
+  drawHUD(ctx, width, height, gameHour, flashlight, currentWallIndex) {
     ctx.save();
 
-    // Relógio
+    // Botão discreto de Pause (canto superior esquerdo)
+    ctx.fillStyle = 'rgba(224, 224, 224, 0.65)';
+    ctx.font = 'bold 28px Courier New';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('[ESC / P] PAUSAR', 48, 40);
+
+    // Relógio (canto superior direito)
     ctx.fillStyle = '#e0e0e0';
-    ctx.font = 'bold 24px Courier New';
+    ctx.font = 'bold 48px Courier New';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'top';
     const displayHour = gameHour === 0 ? '12:00 AM' : `0${gameHour}:00 AM`;
-    ctx.fillText(displayHour, width - 24, 20);
+    ctx.fillText(displayHour, width - 48, 40);
 
     // Barra de energia/aquecimento da lanterna
-    const barX = 24;
-    const barY = height - 34;
-    const barW = 180;
-    const barH = 14;
+    const barX = 48;
+    const barY = height - 68;
+    const barW = 360;
+    const barH = 28;
 
     ctx.strokeStyle = '#666666';
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 4;
     ctx.strokeRect(barX, barY, barW, barH);
 
     if (flashlight.isOverheated) {
@@ -71,33 +78,24 @@ const UIRenderer = {
       const progress = 1 - flashlight.cooldownTimer / flashlight.cooldownDuration;
       ctx.fillRect(barX, barY, barW * progress, barH);
 
-      ctx.font = 'bold 14px Courier New';
+      ctx.font = 'bold 28px Courier New';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'bottom';
-      ctx.fillText(`SUPERAQUECIDA (${flashlight.cooldownTimer.toFixed(1)}s)`, barX, barY - 6);
+      ctx.fillText(`SUPERAQUECIDA (${flashlight.cooldownTimer.toFixed(1)}s)`, barX, barY - 12);
     } else {
       ctx.fillStyle = flashlight.charge > 25 ? '#f2d16b' : '#ff6b3b';
       ctx.fillRect(barX, barY, barW * (flashlight.charge / 100), barH);
 
       ctx.fillStyle = '#cccccc';
-      ctx.font = 'bold 14px Courier New';
+      ctx.font = 'bold 28px Courier New';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'bottom';
-      ctx.fillText('LANTERNA [F ou Clique]', barX, barY - 6);
-    }
-
-    // Aviso provisório de áudio (remover quando integrar os MP3s)
-    if (isMonsterActive) {
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      ctx.fillStyle = 'rgba(220, 220, 220, 0.55)';
-      ctx.font = 'italic 15px Courier New';
-      ctx.fillText('* você ouve um barulho no quarto... *', width / 2, 22);
+      ctx.fillText('LANTERNA [F ou Clique]', barX, barY - 12);
     }
 
     // Setas de navegação
-    if (currentWallIndex > 0) this._drawArrowButton(ctx, 45, height / 2, Math.PI);
-    if (currentWallIndex < GAME_CONFIG.walls.length - 1) this._drawArrowButton(ctx, width - 45, height / 2, 0);
+    if (currentWallIndex > 0) this._drawArrowButton(ctx, 90, height / 2, Math.PI);
+    if (currentWallIndex < GAME_CONFIG.walls.length - 1) this._drawArrowButton(ctx, width - 90, height / 2, 0);
 
     ctx.restore();
   },
@@ -108,15 +106,38 @@ const UIRenderer = {
     ctx.rotate(angle);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 4;
 
     ctx.beginPath();
-    ctx.moveTo(-12, -20);
-    ctx.lineTo(15, 0);
-    ctx.lineTo(-12, 20);
+    ctx.moveTo(-24, -40);
+    ctx.lineTo(30, 0);
+    ctx.lineTo(-24, 40);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
+    ctx.restore();
+  },
+
+  drawPause(ctx, width, height) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.78)';
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    ctx.fillStyle = '#f2d16b';
+    ctx.font = 'bold 96px Courier New';
+    ctx.fillText('JOGO PAUSADO', width / 2, height * 0.38);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 36px Courier New';
+    ctx.fillText('[ESC / P / CLIQUE] Continuar', width / 2, height * 0.54);
+
+    ctx.fillStyle = '#aaaaaa';
+    ctx.font = '30px Courier New';
+    ctx.fillText('[M] Voltar ao Menu Principal', width / 2, height * 0.63);
+
     ctx.restore();
   },
 
@@ -129,12 +150,12 @@ const UIRenderer = {
     ctx.textBaseline = 'middle';
 
     ctx.fillStyle = color;
-    ctx.font = 'bold 48px Courier New';
-    ctx.fillText(title, width / 2, height / 2 - 25);
+    ctx.font = 'bold 96px Courier New';
+    ctx.fillText(title, width / 2, height / 2 - 50);
 
     ctx.fillStyle = '#cccccc';
-    ctx.font = '18px Courier New';
-    ctx.fillText(subtitle, width / 2, height / 2 + 30);
+    ctx.font = '36px Courier New';
+    ctx.fillText(subtitle, width / 2, height / 2 + 60);
     ctx.restore();
   }
 };

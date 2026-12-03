@@ -12,7 +12,7 @@ class FlashlightSystem {
     this.isOverheated = false;   // Trava de cooldown se zerar
     this.cooldownTimer = 0;
     this.cooldownDuration = 3.0; // Segundos bloqueada ao zerar
-    this.radius = 165;
+    this.radius = 300;
   }
 
   update(dt) {
@@ -45,6 +45,7 @@ class FlashlightSystem {
     if (this.isOverheated) return; // Bloqueado durante o cooldown
     if (!this.isOn && this.charge < 10) return; // Exige pelo menos 10% para ligar
     this.isOn = !this.isOn;
+    SoundManager.play('flashlight');
   }
 
   render(mainCtx, mouseX, mouseY, time) {

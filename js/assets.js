@@ -82,17 +82,17 @@ const AssetManager = {
   loadAll(onComplete) {
     // Troquem pelos caminhos reais em 'assets/...' quando finalizarem as artes
     const sources = {
-      left_bg: this._createBgPlaceholder(960, 540, '#1c1926', 'ESQUERDA (PORTA)'),
-      left_fg: this._createFgPlaceholder(960, 540, '#14111c', 'left'),
+      left_bg: 'assets/left_bg.png',
+      left_fg: 'assets/left_fg.png',
 
-      center_bg: this._createBgPlaceholder(960, 540, '#182026', 'FRENTE (JANELA)'),
-      center_fg: this._createFgPlaceholder(960, 540, '#10161b', 'center'),
+      center_bg: 'assets/center_bg.png',
+      center_fg: 'assets/center_fg.png',
 
-      right_bg: this._createBgPlaceholder(960, 540, '#241c19', 'DIREITA (ARMÁRIO)'),
-      right_fg: this._createFgPlaceholder(960, 540, '#191310', 'right'),
+      right_bg: 'assets/right_bg.png',
+      right_fg: 'assets/right_fg.png',
 
-      monster_peek: this._createMonsterPlaceholder(false),
-      monster_jumpscare: this._createMonsterPlaceholder(true)
+      monster_peek: 'assets/monster_peek.png',
+      monster_jumpscare: 'assets/monster_jumpscare.png'
     };
 
     const keys = Object.keys(sources);

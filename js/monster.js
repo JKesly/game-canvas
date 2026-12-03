@@ -23,7 +23,7 @@ class MonsterController {
     this.exposure = 0;
     this.attackTimer = GAME_CONFIG.monsterAttackTime;
 
-    // Dispare aqui o áudio do barulho (mono, sem direção)
+    SoundManager.play('noise');
   }
 
   // Retorna 'JUMPSCARE' se o tempo esgotar, ou null caso contrário
@@ -53,6 +53,8 @@ class MonsterController {
 
     if (this.attackTimer <= 0) {
       this.jumpscareTimer = GAME_CONFIG.jumpscareDuration;
+      SoundManager.stop('noise');
+      SoundManager.play('jumpscare');
       return 'JUMPSCARE';
     }
 
