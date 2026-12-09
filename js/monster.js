@@ -59,20 +59,22 @@ class MonsterController {
     const monsterImg = AssetManager.images.monster_peek;
     const monsterHalfHeight = monsterImg.height * this.activeSpot.scale * 0.35;
 
-    // Desloca o alvo para a parte superior visível (cabeça/ombros), compensando o que fica atrás da cama
     const targetX = this.activeSpot.x;
     const targetY = this.activeSpot.y - monsterHalfHeight * 0.4;
 
     const dist = Math.hypot(mouseX - targetX, mouseY - targetY);
-    const hitRadius = flashlight.radius * 0.8 + monsterHalfHeight;
+    const effectiveRadius = flashlight.isLowBattery() ? flashlight.radius * 0.78 : flashlight.radius;
+    const hitRadius = effectiveRadius * 0.8 + monsterHalfHeight;
+    const lightPower = flashlight.getLightPower(); // 1.0 normal | 0.45 violeta fraca | 0 desligada
 
     if (
-      flashlight.isOn &&
+      lightPower > 0 &&
       !isTransitioning &&
       currentWallIndex === this.activeWall &&
       dist <= hitRadius
     ) {
-      this.litTimer += dt;
+      // Luz violeta fraca causa menos "dano" (recua mais devagar)
+      this.litTimer += dt * lightPower;
       if (this.litTimer >= 0.7) {
         this.retreat();
       }

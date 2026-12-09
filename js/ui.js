@@ -83,14 +83,21 @@ const UIRenderer = {
       ctx.textBaseline = 'bottom';
       ctx.fillText(`SUPERAQUECIDA (${flashlight.cooldownTimer.toFixed(1)}s)`, barX, barY - 12);
     } else {
-      ctx.fillStyle = flashlight.charge > 25 ? '#f2d16b' : '#ff6b3b';
+      const isWeak = flashlight.isLowBattery();
+      const batteryColor = isWeak ? '#a855f7' : '#f2d16b';
+
+      ctx.fillStyle = batteryColor;
       ctx.fillRect(barX, barY, barW * (flashlight.charge / 100), barH);
 
-      ctx.fillStyle = '#cccccc';
+      ctx.fillStyle = isWeak ? '#c084fc' : '#cccccc';
       ctx.font = 'bold 28px Courier New';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'bottom';
-      ctx.fillText('LANTERNA [F ou Clique]', barX, barY - 12);
+      ctx.fillText(
+        isWeak ? 'LUZ FRACA — DESLIGUE! [F ou Clique]' : 'LANTERNA [F ou Clique]',
+        barX,
+        barY - 12
+      );
     }
 
     // Setas de navegação
