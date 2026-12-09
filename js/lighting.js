@@ -103,7 +103,7 @@ class FlashlightSystem {
       dCtx.arc(lx, ly, currentRadius, 0, Math.PI * 2);
       dCtx.fill();
     }
-    dCtx.restore();
+    dCtx.restore(); // restaura o estado do darkCtx antes de desenhar no mainCtx
 
     mainCtx.drawImage(this.darkCanvas, 0, 0);
 
@@ -125,7 +125,7 @@ class FlashlightSystem {
       mainCtx.beginPath();
       mainCtx.arc(mouseX, mouseY, currentRadius * 0.85, 0, Math.PI * 2);
       mainCtx.fill();
-      mainCtx.restore();
+      mainCtx.restore(); // garante que 'lighter' não afete HUD nem próximas frames
     }
   }
 }
