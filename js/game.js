@@ -222,10 +222,10 @@ function drawRoomLayerStack(wallIndex) {
     ctx.drawImage(monsterImg, -monsterImg.width / 2, -monsterImg.height / 2);
     ctx.restore();
   } else {
-    game.monster.drawPeek(ctx, wallIndex);
+    game.monster.drawPeek(ctx, wallIndex); // monstro fica entre bg e fg
   }
 
-  ctx.drawImage(AssetManager.images[config.fg], 0, 0, canvas.width, canvas.height);
+  ctx.drawImage(AssetManager.images[config.fg], 0, 0, canvas.width, canvas.height); 
 }
 
 function drawCameraView() {

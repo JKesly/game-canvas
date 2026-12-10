@@ -73,8 +73,8 @@ class MonsterController {
       currentWallIndex === this.activeWall &&
       dist <= hitRadius
     ) {
-      // Luz violeta fraca causa menos "dano" (recua mais devagar)
-      this.litTimer += dt * lightPower;
+      // Luz violeta fraca causa menos "dano" (monstro recua mais devagar)
+      this.litTimer += dt * lightPower; // menos dano/repulsão quando a luz está fraca
       if (this.litTimer >= 0.7) {
         this.retreat();
       }
