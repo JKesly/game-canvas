@@ -6,10 +6,12 @@ Jogo de terror 2D *point-and-click* desenvolvido em **HTML5 `<canvas>`** e **Jav
 
 ---
 
+[![Jogar Agora](https://img.shields.io/badge/▶_JOGAR_AGORA-GitHub_Pages-8b0000?style=for-the-badge&logo=github)](https://victorramaciotte.github.io/al.mimir/)
+
 ## Autores
 
-* **Jemyma Matos** — *[Matrícula / GitHub]*
-* **Victor Ramaciotte** — *[Matrícula / GitHub]*
+* **Jemyma Matos** — *https://github.com/JKesly*
+* **Victor Ramaciotte** — *https://github.com/victorramaciotte*
 
 ---
 
