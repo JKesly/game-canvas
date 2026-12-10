@@ -7,7 +7,7 @@ const SoundManager = {
       ambient: { src: 'assets/audio/ambient.mp3', loop: true, volume: 0.25 },
       flashlight: { src: 'assets/audio/flashlight.wav', loop: false, volume: 0.6 },
       turn: { src: 'assets/audio/turn.mp3', loop: false, volume: 0.45 },
-      // Adicione quantos arquivos quiser na lista abaixo para variar os barulhos do monstro
+      // Número livre de áudios a adicionar na lista abaixo para variar os barulhos do monstro
       noise: {
         srcs: [
           'assets/audio/noise1.wav',
